@@ -1,0 +1,6 @@
+{
+  "name": "KeyTones Staff Tuner",
+  "description": "A real-time musical tuner with a staff visualizer for pitch detection.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

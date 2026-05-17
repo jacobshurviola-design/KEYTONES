@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ecf0f1;
+  color: #2c3e50;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.note-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 3px;
+}
+
+.note-bar {
+  width: 19px;
+  opacity: 0.5;
+  font-size: 0px;
+  height: 100px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.meter {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  margin: 20px auto;
+}
+
+.meter-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.meter-pointer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 50%;
+  background: red;
+  transform-origin: top center;
+  transition: transform 0.1s ease;
+}
+
+.meter-scale {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 10px;
+  background: #000;
+  transform-origin: bottom center;
+}
+
+.meter-scale-strong {
+  height: 15px;
+  background: #000;
+}
+
+.notes {
+  overflow-x: auto;
+  white-space: nowrap;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.notes-list {
+  display: flex;
+  justify-content: center;
+}
+
+.note {
+  display: none;
+  transition: opacity 0.3s ease;
+  padding: 10px;
+  margin: 0 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.note.active {
+  transition: opacity 0.3s ease;
+  display: inline-block;
+  width: 15pc;
+  opacity: 0.5; 
+  background: #3498db;
+  color: #fff;
+}
+
+.note[data-name="C"].active { background-color: #fa1605; }
+.note[data-name="C#"].active { background-color: #fc4903; }
+.note[data-name="D"].active { background-color: #f79a08; }
+.note[data-name="D#"].active { background-color: #f3c00c; }
+.note[data-name="E"].active { background-color: #f3ed0c; }
+.note[data-name="F"].active { background-color: #b0ff00; }
+.note[data-name="F#"].active { background-color: #00FF00; }
+.note[data-name="G"].active { background-color: #53AC64; }
+.note[data-name="G#"].active { background-color: #00416A; }
+.note[data-name="A"].active { background-color: #3033CF; }
+.note[data-name="A#"].active { background-color: #8f0af5; }
+.note[data-name="B"].active { background-color: #ff00b2; }
+
+.note-sharp {
+  font-size: 0.8em;
+}
+
+.note-octave {
+  font-size: 0.8em;
+  vertical-align: super;
+}
+
+.frequency {
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.a4 {
+  margin: 20px 0;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+
+.auto {
+  margin: 20px 0;
+}
+
+.auto input {
+  margin-left: 10px;
+}
+
+#loading {
+  font-size: 1.5em;
+  margin-top: 20px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}     
+
+.active-notes-container {
+  margin-top: 5px;
+  width: 75%;
+  text-align: center;
+}
+
+.active-notes-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0px;
+  height: 70pc;
+  padding: 1px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+}
+
+.active-note {
+  padding: 1px;
+  opacity: 0.5;
+  height: 3pc;
+  width: 1pc;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 0;
+  color: gray;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.reset-button {
+  font-size: 12px;
+  padding: 5px 10px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.reset-button:hover {
+  background-color: #e0e0e0;
+}
+
+.footer {
+  position:fixed;
+  bottom: 0;  
+  left: 0;    
+  width: 100%;    
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 10px;    
+}
+
+/* Added for Staff */
+#staff-container {
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  width: 90%;
+  max-width: 600px;
+  height: 250px;
+}
+
+.clef-select {
+  margin: 10px 0;
+}
